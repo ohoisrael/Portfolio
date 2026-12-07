@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiExternalLink, FiArrowUpRight, FiDownload } from "react-icons/fi";
 import "./portfolio.css";
 import IMG1 from "../../assets/portfolio1.webp";
-import IMG2 from "../../assets/portfolio2.jpg";
+import IMG2 from "../../assets/portfolio2.png";
 import IMG3 from "../../assets/portfolio3.webp";
 import APP1 from "../../assets/app1.webp";
 
@@ -20,10 +20,10 @@ const projects = [
   {
     id: 2,
     image: IMG2,
-    title: "GLAMAIN",
-    description: "E-Commerce web platform for buying and selling products.",
+    title: "CarryKiddos",
+    description: "End-to-end school transportation management and student tracking platform.",
     category: "web",
-    url: "https://gitlghglamaintest.glamain.com",
+    url: "https://carrykiddos.com",
   },
   {
     id: 3,
