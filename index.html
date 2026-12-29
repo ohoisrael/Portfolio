@@ -3,18 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070710" />
+    <title>OhoTech | Websites, platforms and mobile apps</title>
     <meta
       name="description"
-      content="OhoTech — a digital studio crafting modern web and mobile experiences. Web development, mobile apps, and backend engineering."
+      content="OhoTech designs and builds high-quality, scalable websites, platforms and mobile apps."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>OhoTech — Web & Mobile Studio</title>
+    <meta name="theme-color" content="#101010" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Colours follow the visitor's own clock: white from 10am to 4pm, black the
+      // rest of the time. A device set to dark mode stays black all day, and the
+      // button in the header overrides both. Runs here so the page never flashes
+      // the wrong colour while loading.
+      window.autoScheme = function () {
+        var hour = new Date().getHours();
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        return hour >= 10 && hour < 16 && !prefersDark ? "light" : "dark";
+      };
+      window.applyScheme = function (scheme) {
+        document.documentElement.dataset.scheme = scheme;
+        document.querySelector('meta[name="theme-color"]').content =
+          scheme === "light" ? "#ffffff" : "#101010";
+      };
+      window.savedScheme = function () {
+        try {
+          var saved = localStorage.getItem("ohotech-scheme");
+          return saved === "light" || saved === "dark" ? saved : null;
+        } catch (e) {
+          return null;
+        }
+      };
+      window.applyScheme(window.savedScheme() || window.autoScheme());
+    </script>
   </head>
   <body>
     <div id="root"></div>

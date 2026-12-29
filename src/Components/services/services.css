@@ -1,0 +1,33 @@
+.services {
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--panel-text);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+  gap: 40px 64px;
+}
+
+.services .section-title,
+.services .icon {
+  color: var(--panel-link);
+}
+
+.service h3 {
+  margin: 16px 0 6px;
+  color: var(--panel-heading);
+}
+
+@media (max-width: 1080px) {
+  .services__grid {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .services__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

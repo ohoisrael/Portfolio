@@ -1,0 +1,121 @@
+.hero__intro {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 44px var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hero__lede {
+  max-width: 31em;
+  margin: 18px 0 28px;
+  font-size: 17px;
+  text-wrap: balance;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.hero__more {
+  padding: 11px 0;
+  color: var(--heading);
+}
+
+.hero__more:hover {
+  color: var(--link);
+}
+
+.hero__art {
+  padding: 16px 8% 16px 6%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+/* The OhoTech mark in metal. Only the version in use is downloaded. */
+.hero__mark {
+  aspect-ratio: 937 / 795;
+  background: url("../../assets/mark-dark.webp") center / contain no-repeat;
+}
+
+[data-scheme="light"] .hero__mark {
+  background-image: url("../../assets/mark-light.webp");
+}
+
+.hero__projects {
+  border-top: 1px solid var(--line);
+}
+
+.hero__projects-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hero__projects a {
+  padding: 18px 16px 20px 20px;
+  border-left: 1px solid var(--line);
+  color: var(--heading);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.hero__projects a:last-child {
+  border-right: 1px solid var(--line);
+}
+
+.hero__projects a:hover {
+  background: var(--card);
+}
+
+.hero__projects span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .hero__intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 20px 32px;
+  }
+
+  .hero__art {
+    order: -1;
+    padding: 8px 14%;
+  }
+
+  .hero__projects-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__projects a {
+    padding: 13px 8px 14px 12px;
+    font-size: 15px;
+  }
+
+  .hero__projects a:nth-child(even) {
+    border-right: 1px solid var(--line);
+  }
+
+  .hero__projects a:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
