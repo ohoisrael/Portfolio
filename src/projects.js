@@ -20,7 +20,7 @@ export const projects = [
     name: "CarryKiddos",
     kind: "School transport platform",
     description:
-      "A school transportation management and student tracking platform, end to end.",
+      "A school transport platform that lets schools and parents follow every child's journey, with live bus tracking, route management, roll call and safety alerts. Schools get a web portal, while drivers and parents each have their own mobile app.",
     url: "https://carrykiddos.com",
     linkLabel: "Visit carrykiddos.com",
     image: {

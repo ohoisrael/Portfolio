@@ -94,6 +94,20 @@
   margin-bottom: 6px;
 }
 
+/* Longer descriptions wrap, so the link keeps its place on the right */
+.project--wide .project__caption {
+  flex-wrap: nowrap;
+}
+
+.project--wide .project__caption p {
+  max-width: 46em;
+  text-wrap: pretty;
+}
+
+.project--wide .link {
+  flex-shrink: 0;
+}
+
 /* Two projects side by side */
 .project--half {
   display: flex;
