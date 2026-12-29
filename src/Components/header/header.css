@@ -39,6 +39,7 @@
   padding: 10px 6px;
   color: var(--heading);
   text-decoration: none;
+  transition: color 0.25s;
 }
 
 .header__nav a:hover {
@@ -64,11 +65,20 @@
   background: none;
   color: var(--heading);
   cursor: pointer;
-  transition: border-color 0.15s;
+  --splash: var(--line);
 }
 
-.theme-switch:hover {
-  border-color: var(--heading);
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch .icon {
+    animation: icon-turn 0.8s var(--ease);
+  }
+}
+
+@keyframes icon-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.4);
+  }
 }
 
 /* Keep the header, and the Contact button, in view on larger screens */

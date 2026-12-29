@@ -13,6 +13,8 @@
   --link: #ff8a35;
   --solid: #ffffff;
   --on-solid: #101010;
+  --accent-hover: #ffffff;
+  --on-accent-hover: #101010;
   --glow: rgba(150, 150, 150, 0.34);
   --backdrop: linear-gradient(150deg, #4a4a4a, #383838 50%, #202020);
   --panel: linear-gradient(155deg, #202020, #383838 45%, #202020);
@@ -41,6 +43,8 @@
   --link: #a03f00;
   --solid: #141414;
   --on-solid: #ffffff;
+  --accent-hover: #141414;
+  --on-accent-hover: #ffffff;
   --glow: rgba(150, 150, 145, 0.3);
   --backdrop: linear-gradient(150deg, #c9c9c5, #d6d6d2 50%, #bfbfba);
   --panel: linear-gradient(155deg, #141414, #2a2a2a 45%, #141414);
@@ -82,7 +86,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
 }
@@ -95,6 +99,11 @@ body {
   font-size: 16px;
   line-height: 1.55;
   letter-spacing: 0.01em;
+}
+
+/* Things that fly in from the sides must not make the page wider */
+#root {
+  overflow-x: clip;
 }
 
 h1,
@@ -159,6 +168,7 @@ textarea:focus-visible {
 .link {
   color: var(--link);
   padding: 9px 0;
+  transition: color 0.25s;
 }
 
 .link:hover {
@@ -174,11 +184,7 @@ textarea:focus-visible {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.btn:hover {
-  opacity: 0.86;
+  transition: color 0.3s;
 }
 
 .btn:disabled {
@@ -187,11 +193,25 @@ textarea:focus-visible {
 }
 
 .btn--accent {
+  --splash: var(--accent-hover);
+  --on-splash: var(--on-accent-hover);
   background: var(--accent);
   color: var(--on-accent);
 }
 
 .btn--solid {
+  --splash: var(--accent);
+  --on-splash: var(--on-accent);
   background: var(--solid);
   color: var(--on-solid);
+}
+
+.btn:not(:disabled):active {
+  color: var(--on-splash);
+}
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    color: var(--on-splash);
+  }
 }

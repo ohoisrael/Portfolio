@@ -1,15 +1,20 @@
 import React from "react";
 import { projects } from "../../projects";
+import SectionTitle from "../SectionTitle";
 import "./portfolio.css";
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
 
 const Project = ({ project }) => (
-  <article id={project.id} className={`project project--${project.layout}`}>
+  <article
+    id={project.id}
+    className={`project project--${project.layout}`}
+    data-reveal="picture"
+  >
     <a className="project__media" href={project.url} {...newTab}>
-      <img {...project.image} loading="lazy" decoding="async" />
+      <img {...project.image} decoding="async" />
     </a>
-    <div className="project__caption">
+    <div className="project__caption" data-reveal>
       <div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>
@@ -24,7 +29,7 @@ const Project = ({ project }) => (
 const Portfolio = () => (
   <section id="portfolio" className="portfolio">
     <div className="container">
-      <h2 className="section-title">Our work</h2>
+      <SectionTitle>Our work</SectionTitle>
       <div className="portfolio__grid">
         {projects.map((project) => (
           <Project key={project.id} project={project} />

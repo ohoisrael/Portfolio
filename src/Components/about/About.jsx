@@ -1,11 +1,12 @@
 import React from "react";
+import SectionTitle from "../SectionTitle";
 import "./about.css";
 
 const About = () => (
   <section id="about">
     <div className="container split">
-      <h2 className="section-title">About OhoTech</h2>
-      <p className="about__text">
+      <SectionTitle>About OhoTech</SectionTitle>
+      <p className="about__text" data-reveal>
         We build high-quality, scalable software applications that help
         organisations work better, serve people faster and grow with confidence.
       </p>

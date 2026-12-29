@@ -35,7 +35,7 @@ const Header = () => (
       </nav>
       <div className="header__actions">
         <ThemeSwitch />
-        <a href="#contact" className="btn btn--accent">
+        <a href="#contact" className="btn btn--accent splash">
           Contact
         </a>
       </div>

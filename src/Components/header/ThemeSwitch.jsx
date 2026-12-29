@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { loadMark } from "../../mark";
+import { splash } from "../../motion";
 import Icon from "../Icon";
 
 const KEY = "ohotech-scheme";
@@ -34,13 +37,21 @@ const ThemeSwitch = () => {
 
   const next = scheme === "light" ? "dark" : "light";
 
-  const handleClick = () => {
+  const handleClick = (event) => {
     const now = window.autoScheme();
     // Picking what the clock would show anyway puts the page back on automatic.
     const newChoice = next === now ? null : next;
-    setAuto(now);
-    setChoice(newChoice);
     saveChoice(newChoice);
+
+    // The new colours spread out from this button.
+    splash(event.currentTarget, () => {
+      flushSync(() => {
+        setAuto(now);
+        setChoice(newChoice);
+      });
+      window.applyScheme(next);
+      return loadMark(next);
+    });
   };
 
   const label = `Switch to ${next} colours`;
@@ -48,12 +59,13 @@ const ThemeSwitch = () => {
   return (
     <button
       type="button"
-      className="theme-switch"
+      className="theme-switch splash"
       onClick={handleClick}
+      onPointerEnter={() => loadMark(next)}
       aria-label={label}
       title={label}
     >
-      <Icon name={next === "light" ? "sun" : "moon"} />
+      <Icon key={next} name={next === "light" ? "sun" : "moon"} />
     </button>
   );
 };

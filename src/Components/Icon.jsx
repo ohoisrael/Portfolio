@@ -3,14 +3,14 @@ import React from "react";
 const shapes = {
   web: (
     <>
-      <rect x="2.5" y="4" width="19" height="16" rx="1.5" />
-      <path d="M2.5 8.5h19M5.5 6.3h.1M8 6.3h.1" />
+      <rect x="2.5" y="4" width="19" height="16" rx="1.5" pathLength="1" />
+      <path d="M2.5 8.5h19M5.5 6.3h.1M8 6.3h.1" pathLength="1" />
     </>
   ),
   app: (
     <>
-      <rect x="6.5" y="2.5" width="11" height="19" rx="2" />
-      <path d="M10.5 18.7h3" />
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2" pathLength="1" />
+      <path d="M10.5 18.7h3" pathLength="1" />
     </>
   ),
   home: <path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z" />,

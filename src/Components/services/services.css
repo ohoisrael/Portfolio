@@ -20,6 +20,23 @@
   color: var(--panel-heading);
 }
 
+/* The icons draw themselves */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .service:last-child {
+    --delay: 0.12s;
+  }
+
+  .service .icon * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.4s var(--ease) calc(var(--delay, 0s) + 0.15s);
+  }
+
+  .service[data-in] .icon * {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (max-width: 1080px) {
   .services__grid {
     gap: 32px;

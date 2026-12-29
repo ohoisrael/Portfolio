@@ -13,7 +13,7 @@ const items = [
 const Nav = () => (
   <nav className="dock" aria-label="Quick navigation">
     {items.map((item) => (
-      <a key={item.href} href={item.href}>
+      <a key={item.href} href={item.href} className="splash">
         <Icon name={item.icon} />
         {item.label}
       </a>

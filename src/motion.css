@@ -1,0 +1,156 @@
+/* Everything that moves shares two ideas from the logo: a circle that spreads
+   like a splash, and corner brackets that snap into place. */
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --snap: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+/* ---- Opening: the logo comes together, then the page opens from its ring ---- */
+
+.opening {
+  display: none;
+}
+
+[data-opening] .opening {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.opening__ring {
+  transform-origin: center;
+  animation: opening-ring 0.6s var(--snap) backwards;
+}
+
+.opening__back,
+.opening__front {
+  animation: opening-bracket 0.55s var(--snap) 0.12s backwards;
+}
+
+.opening__back {
+  --from: -11px;
+}
+
+.opening__front {
+  --from: 11px;
+}
+
+@keyframes opening-ring {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes opening-bracket {
+  from {
+    opacity: 0;
+    transform: translate(var(--from), var(--from));
+  }
+}
+
+/* ---- Splash across the whole page (see splash() in motion.js) ---- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(after) {
+  background: var(--accent);
+}
+
+::view-transition-old(before),
+::view-transition-old(source),
+::view-transition-new(after) {
+  animation: none;
+}
+
+/* ---- Splash inside a button or cell, from where the pointer touched it ---- */
+
+.splash {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--splash);
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.splash:not(:disabled):active::before {
+  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+}
+
+@media (hover: hover) {
+  .splash:not(:disabled):hover::before {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  }
+}
+
+/* ---- Coming into view on scroll (motion.js adds data-in) ----
+   Only on screens, so a printed or saved copy has everything in it. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="true"] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s var(--ease) var(--delay, 0s),
+      transform 0.9s var(--ease) var(--delay, 0s);
+  }
+
+  [data-reveal="true"][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* For headings and pictures it is the box around them that gets watched,
+     because a clipped element doesn't reliably count as being in view. */
+
+  /* Headings rise from behind an edge */
+  [data-reveal="title"] {
+    overflow: hidden;
+  }
+
+  [data-reveal="title"] > span {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 0.9s var(--ease);
+  }
+
+  [data-reveal="title"][data-in] > span {
+    transform: none;
+  }
+
+  /* Pictures unroll from the top */
+  [data-reveal="picture"] .project__media {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.1s var(--ease) var(--delay, 0s);
+  }
+
+  [data-reveal="picture"][data-in] .project__media {
+    clip-path: inset(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

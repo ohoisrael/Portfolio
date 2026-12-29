@@ -1,3 +1,8 @@
+/* "Home" goes to the very top, header included */
+.hero {
+  scroll-margin-top: 100px;
+}
+
 .hero__intro {
   max-width: var(--page);
   margin: 0 auto;
@@ -34,6 +39,7 @@
 .hero__more {
   padding: 11px 0;
   color: var(--heading);
+  transition: color 0.25s;
 }
 
 .hero__more:hover {
@@ -45,14 +51,130 @@
   background: radial-gradient(closest-side, var(--glow), transparent);
 }
 
-/* The OhoTech mark in metal. Only the version in use is downloaded. */
+/* The OhoTech logo in metal. Only the colours in use are downloaded. */
 .hero__mark {
+  position: relative;
   aspect-ratio: 937 / 795;
-  background: url("../../assets/mark-dark.webp") center / contain no-repeat;
 }
 
-[data-scheme="light"] .hero__mark {
-  background-image: url("../../assets/mark-light.webp");
+.hero__layer {
+  position: absolute;
+  inset: 0;
+  background: var(--dark) center / contain no-repeat;
+}
+
+[data-scheme="light"] .hero__layer {
+  background-image: var(--light);
+}
+
+.hero__wave {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The headline rises word by word */
+  .hero__word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .hero__word > span {
+    display: inline-block;
+    animation: hero-rise 0.9s var(--ease) calc(0.2s + var(--i) * 45ms) backwards;
+  }
+
+  .hero__lede,
+  .hero__actions,
+  .hero__projects a {
+    animation: hero-settle 0.9s var(--ease) 0.6s backwards;
+  }
+
+  .hero__actions {
+    animation-delay: 0.7s;
+  }
+
+  .hero__projects a {
+    animation-delay: calc(0.75s + var(--i, 0) * 70ms);
+  }
+
+  /* The brackets snap onto the ring, which sends out two waves */
+  .hero__layer {
+    --reach: 0;
+    translate: calc(var(--px, 0) * var(--reach) * 1px)
+      calc(var(--py, 0) * var(--reach) * 1px);
+    transition: translate 0.7s var(--ease);
+  }
+
+  .hero__layer--ring {
+    --reach: 14;
+    animation: hero-ring 0.9s var(--ease) 0.25s backwards;
+  }
+
+  .hero__layer--back {
+    --reach: -16;
+    --from: -34%;
+    animation: hero-bracket 0.75s var(--snap) 0.5s backwards;
+  }
+
+  .hero__layer--front {
+    --reach: 38;
+    --from: 34%;
+    animation: hero-bracket 0.75s var(--snap) 0.5s backwards;
+  }
+
+  .hero__wave {
+    animation: hero-wave 1.3s cubic-bezier(0.2, 0.6, 0.3, 1) 0.85s;
+  }
+
+  .hero__wave--late {
+    animation-delay: 1.03s;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes hero-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-24deg);
+  }
+}
+
+@keyframes hero-bracket {
+  from {
+    opacity: 0;
+    transform: translate(var(--from), var(--from));
+  }
+}
+
+@keyframes hero-wave {
+  from {
+    opacity: 0.85;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
 }
 
 .hero__projects {
@@ -73,15 +195,23 @@
   color: var(--heading);
   line-height: 1.4;
   text-decoration: none;
-  transition: background-color 0.15s;
+  --splash: var(--card);
+}
+
+.hero__projects a:nth-child(2) {
+  --i: 1;
+}
+
+.hero__projects a:nth-child(3) {
+  --i: 2;
+}
+
+.hero__projects a:nth-child(4) {
+  --i: 3;
 }
 
 .hero__projects a:last-child {
   border-right: 1px solid var(--line);
-}
-
-.hero__projects a:hover {
-  background: var(--card);
 }
 
 .hero__projects span {

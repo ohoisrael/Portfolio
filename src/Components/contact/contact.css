@@ -42,6 +42,31 @@
   border-width: 0 2px 2px 0;
 }
 
+/* The brackets snap into place once the form is in view */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .contact__form::before,
+  .contact__form::after {
+    opacity: 0;
+    transition:
+      opacity 0.3s 0.35s,
+      transform 0.7s var(--snap) 0.35s;
+  }
+
+  .contact__form::before {
+    transform: translate(-22px, -22px);
+  }
+
+  .contact__form::after {
+    transform: translate(22px, 22px);
+  }
+
+  .contact__form[data-in]::before,
+  .contact__form[data-in]::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .contact__form label {
   display: grid;
   gap: 6px;
@@ -59,6 +84,12 @@
   color: var(--heading);
   font: inherit;
   font-size: 16px;
+  transition: border-color 0.25s;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  border-color: var(--accent);
 }
 
 .contact__form textarea {

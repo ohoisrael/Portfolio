@@ -34,10 +34,28 @@
         }
       };
       window.applyScheme(window.savedScheme() || window.autoScheme());
+
+      // The opening splash plays once per visit. It is skipped for links to a
+      // section, and for people who have asked their device for less motion.
+      (function () {
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          if (calm || location.hash || sessionStorage.getItem("ohotech-opened")) return;
+          sessionStorage.setItem("ohotech-opened", "yes");
+          document.documentElement.dataset.opening = "";
+        } catch (e) {}
+      })();
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- The logo comes together here while the site loads. main.jsx replaces it. -->
+      <svg class="opening" viewBox="0 0 26 26" aria-hidden="true">
+        <path class="opening__back" d="M1.2 8V1.2H8" />
+        <circle class="opening__ring" cx="13" cy="13" r="5.6" />
+        <path class="opening__front" d="M18 24.8h6.8V18" />
+      </svg>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

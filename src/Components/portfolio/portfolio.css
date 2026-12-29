@@ -27,7 +27,52 @@
 }
 
 .project__media {
+  position: relative;
   display: block;
+}
+
+/* The logo's corner brackets frame a picture when it is pointed at */
+.project__media::before,
+.project__media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.5s var(--snap);
+}
+
+.project__media::before {
+  top: 14px;
+  left: 14px;
+  border-width: 4px 0 0 4px;
+  transform: translate(26px, 26px);
+}
+
+.project__media::after {
+  right: 14px;
+  bottom: 14px;
+  border-width: 0 4px 4px 0;
+  transform: translate(-26px, -26px);
+}
+
+.project__media:focus-visible::before,
+.project__media:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .project__media:hover::before,
+  .project__media:hover::after {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .project__media img {
@@ -92,6 +137,7 @@
 /* This screenshot is slightly shorter than its neighbour. Its own navy fills
    the difference, so both cells line up without cropping either picture. */
 #careerhub .project__media {
+  --delay: 0.12s;
   aspect-ratio: 1580 / 729;
   background: linear-gradient(90deg, #0d213d, #071d3c);
 }

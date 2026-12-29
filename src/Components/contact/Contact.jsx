@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import SectionTitle from "../SectionTitle";
 import "./contact.css";
 
 const EMAIL = "ohoisrael@gmail.com";
@@ -35,7 +36,7 @@ const Contact = () => {
     <section id="contact" className="contact">
       <div className="container split">
         <div>
-          <h2 className="section-title">Start a project</h2>
+          <SectionTitle>Start a project</SectionTitle>
           <p className="contact__note">We usually reply within a day.</p>
           <a className="link contact__channel" href={`mailto:${EMAIL}`}>
             {EMAIL}
@@ -50,7 +51,12 @@ const Contact = () => {
           </a>
         </div>
 
-        <form ref={form} className="contact__form" onSubmit={sendEmail}>
+        <form
+          ref={form}
+          className="contact__form"
+          onSubmit={sendEmail}
+          data-reveal
+        >
           <label>
             Your name
             <input type="text" name="name" autoComplete="name" required />
@@ -65,7 +71,7 @@ const Contact = () => {
           </label>
           <button
             type="submit"
-            className="btn btn--accent"
+            className="btn btn--accent splash"
             disabled={status === "sending"}
           >
             {status === "sending" ? "Sending…" : "Send message"}

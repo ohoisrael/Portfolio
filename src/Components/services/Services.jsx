@@ -1,5 +1,6 @@
 import React from "react";
 import Icon from "../Icon";
+import SectionTitle from "../SectionTitle";
 import "./services.css";
 
 const services = [
@@ -18,9 +19,9 @@ const services = [
 const Services = () => (
   <section id="services" className="services">
     <div className="container services__grid">
-      <h2 className="section-title">What we do</h2>
+      <SectionTitle>What we do</SectionTitle>
       {services.map((service) => (
-        <div key={service.title} className="service">
+        <div key={service.title} className="service" data-reveal>
           <Icon name={service.icon} size={30} />
           <h3>{service.title}</h3>
           <p>{service.text}</p>
