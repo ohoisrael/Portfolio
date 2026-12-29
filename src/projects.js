@@ -1,5 +1,7 @@
 import carrykiddos from "./assets/carrykiddos-1890.webp";
 import carrykiddosSmall from "./assets/carrykiddos-960.webp";
+import accreditation from "./assets/accreditation-1908.webp";
+import accreditationSmall from "./assets/accreditation-960.webp";
 import booking from "./assets/booking-1580.webp";
 import bookingSmall from "./assets/booking-800.webp";
 import careerhub from "./assets/careerhub-1580.webp";
@@ -28,6 +30,24 @@ export const projects = [
       width: 1890,
       height: 822,
       alt: "CarryKiddos home page",
+    },
+  },
+  {
+    id: "accreditation",
+    layout: "wide",
+    name: "GCPS Accreditation",
+    kind: "Applications platform",
+    description:
+      "An accreditation platform for the Ghana College of Physicians and Surgeons, from application and payment to inspection and certificate.",
+    url: "https://accreditation.gcps.edu.gh",
+    linkLabel: "Visit accreditation.gcps.edu.gh",
+    image: {
+      src: accreditation,
+      srcSet: `${accreditationSmall} 960w, ${accreditation} 1908w`,
+      sizes: fullWidth,
+      width: 1908,
+      height: 825,
+      alt: "Ghana College of Physicians and Surgeons accreditation home page",
     },
   },
   {

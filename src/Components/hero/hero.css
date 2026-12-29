@@ -186,7 +186,7 @@
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .hero__projects a {
@@ -208,6 +208,10 @@
 
 .hero__projects a:nth-child(4) {
   --i: 3;
+}
+
+.hero__projects a:nth-child(5) {
+  --i: 4;
 }
 
 .hero__projects a:last-child {
@@ -245,7 +249,12 @@
     border-right: 1px solid var(--line);
   }
 
-  .hero__projects a:nth-child(-n + 2) {
+  .hero__projects a:nth-child(-n + 4) {
     border-bottom: 1px solid var(--line);
+  }
+
+  /* The fifth project has the last row to itself */
+  .hero__projects a:last-child {
+    grid-column: 1 / -1;
   }
 }
